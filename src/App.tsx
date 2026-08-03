@@ -6,6 +6,33 @@ import type { Question, QuizSettings, Stats } from './types'
 const initialSettings: QuizSettings = { amount: 10, category: '', difficulty: '', type: '', seconds: 20 }
 type Screen = 'home' | 'quiz' | 'result' | 'stats'
 
+const categories = [
+  ['9', 'General Knowledge'],
+  ['10', 'Books'],
+  ['11', 'Film'],
+  ['12', 'Music'],
+  ['13', 'Musicals & Theatres'],
+  ['14', 'Television'],
+  ['15', 'Video Games'],
+  ['16', 'Board Games'],
+  ['17', 'Science & Nature'],
+  ['18', 'Computers'],
+  ['19', 'Mathematics'],
+  ['20', 'Mythology'],
+  ['21', 'Sports'],
+  ['22', 'Geography'],
+  ['23', 'History'],
+  ['24', 'Politics'],
+  ['25', 'Art'],
+  ['26', 'Celebrities'],
+  ['27', 'Animals'],
+  ['28', 'Vehicles'],
+  ['29', 'Comics'],
+  ['30', 'Gadgets'],
+  ['31', 'Japanese Anime & Manga'],
+  ['32', 'Cartoon & Animations'],
+] as const
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const [settings, setSettings] = useState(initialSettings)
@@ -73,6 +100,7 @@ export default function App() {
   return <main className="shell"><section className="card"><p className="eyebrow">Test your knowledge</p><h1>Mindbender Quiz</h1><p className="intro">Pick your challenge. Questions are fetched securely from Open Trivia Database.</p>
     <form onSubmit={(event) => { event.preventDefault(); void start() }}>
       <label>Questions<input type="number" min="5" max="30" value={settings.amount} onChange={(event) => setSettings({ ...settings, amount: Number(event.target.value) })} /></label>
+      <label>Category<select value={settings.category} onChange={(event) => setSettings({ ...settings, category: event.target.value })}><option value="">Any category</option>{categories.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label>Difficulty<select value={settings.difficulty} onChange={(event) => setSettings({ ...settings, difficulty: event.target.value as QuizSettings['difficulty'] })}><option value="">Any</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
       <label>Question type<select value={settings.type} onChange={(event) => setSettings({ ...settings, type: event.target.value as QuizSettings['type'] })}><option value="">Any</option><option value="multiple">Multiple choice</option><option value="boolean">True / False</option></select></label>
       <label>Seconds per question<select value={settings.seconds} onChange={(event) => setSettings({ ...settings, seconds: Number(event.target.value) })}><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="60">60</option></select></label>
