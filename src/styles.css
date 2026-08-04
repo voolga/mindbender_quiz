@@ -8,7 +8,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 button:disabled { cursor: wait; opacity: .65; }
 .shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .card { width: min(680px, 100%); padding: clamp(24px, 5vw, 52px); border: 1px solid #ffffff2e; border-radius: 24px; background: #10131fe8; box-shadow: 0 24px 80px #0008; }
-h1 { margin: .25rem 0 1rem; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; }
+h1 { margin: .25rem 0 1rem; font-size: clamp(2rem, 6vw, 2rem); line-height: 1.05; }
 .intro { color: #b8bed0; line-height: 1.6; }
 .eyebrow { color: #72dffc; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; font-size: .8rem; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
